@@ -1,6 +1,7 @@
 import type { AccountView, SignInAttemptId } from '@deepseek-ai/dsh-deepseek-account/types'
 /** Localized welcome copy and write-only credential actions. */
 
+import { installLinuxCaption } from './linux-caption.ts'
 import { contextBridge, ipcRenderer } from 'electron'
 import { DEFAULT_DESKTOP_BRAND, resolveDesktopLocale } from './locale.ts'
 import { WELCOME_IPC, type WelcomeApi, type WelcomeNotice, type WelcomeSaveResult } from './welcome-api.ts'
@@ -11,6 +12,7 @@ if (locale === undefined) throw new Error('desktop welcome: missing window local
 const brandPrefix = '--dsh-welcome-brand='
 // Optional: preload invocation without window arguments keeps the official product name.
 const brand = process.argv.find(argument => argument.startsWith(brandPrefix))?.slice(brandPrefix.length) ?? DEFAULT_DESKTOP_BRAND
+if (process.platform === 'linux') installLinuxCaption(locale)
 const api: WelcomeApi = {
   ...resolveDesktopLocale(locale, brand),
   analytics: async (eventName, attributes) => {
