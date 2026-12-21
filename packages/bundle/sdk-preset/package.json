@@ -29,6 +29,7 @@
     "presets/standard.patch.yml",
     "presets/chat.patch.yml",
     "presets/ptc.patch.yml",
+    "presets/code.patch.yml",
     "presets/minimal.patch.yml",
     "presets/cordis.patch.yml",
     "lib/types/**/*.d.ts",
@@ -44,6 +45,7 @@
         "./presets/standard.patch.yml",
         "./presets/chat.patch.yml",
         "./presets/ptc.patch.yml",
+        "./presets/code.patch.yml",
         "./presets/minimal.patch.yml",
         "./presets/cordis.patch.yml"
       ]
