@@ -68,16 +68,17 @@ sync_log:
 
 # ---------- 关联的版本变更跟踪 ----------
 version_tracking:
-  dir: .guide/.version
-  index: .guide/.version/0 索引.md
-  latest: .guide/.version/0.2.1-alpha.5.md
+  dir: .version
+  index: .version/0 索引.md
+  latest: .version/0.3.0-rc.4.md
   recorded:
     - 0.2.0-rc.2
     - 0.2.1-alpha.1
     - 0.2.1-alpha.2
     - 0.2.1-alpha.5
-  # 缺口：0.2.1-alpha.3 / 0.2.1-alpha.4 记录待补（两版经合并 3cc2ac0f57 一并引入，未逐版建档）
-  # 维护约定（2026-10-17 用户拍板）：每次打包完成后必须核验并补全本目录 —— 新增/追加 <版本号>.md + 索引总览行
+    - 0.3.0-rc.4
+  # 缺口：0.2.1-alpha.3 起至 0.3.0-rc.3 的中间版本均未逐版建档（记录待补）
+  # 维护约定（2026-12-18 精简）：每版只保留「升级功能点」（上游 Release 中文说明）+ 有内容时的「升级注意」（迁移/持久化变更），索引仅保留版本/日期/一句话摘要
 
 # ---------- 复核命令（PowerShell） ----------
 # $g = 'E:\baizhoucode\companyagent\dsharnessguide'
