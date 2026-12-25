@@ -58,13 +58,12 @@ export function desktopTargetBuildPaths(
 
 /**
  * Return the platform and architecture of the payload one release target prepares.
- * Windows is prepared as x64 only, so this differs from the build host on an arm64 Windows machine.
  * @param target - Supported Desktop target name.
  * @returns Platform and architecture of the prepared payload.
  */
 export function desktopTargetPlatform<T extends DesktopBuildTarget>(target: T): {
-  readonly platform: T extends 'linux-x64' ? 'linux' : T extends 'win-x64' ? 'win32' : 'darwin'
-  readonly arch: T extends 'mac-arm64' ? 'arm64' : 'x64'
+  readonly platform: T extends 'linux-x64' ? 'linux' : T extends 'win-x64' | 'win-arm64' ? 'win32' : 'darwin'
+  readonly arch: T extends `${string}-${infer Arch}` ? Arch : never
 }
 
 /**
@@ -79,9 +78,10 @@ export function preparedElectronExecutable(directory: string, platform: 'darwin'
  * Locate the executable and resources installed by electron-builder's directory target.
  * @param artifacts Target artifact output directory.
  * @param target Desktop build target.
+ * @param productName - Product name injected by branded builds; omitted uses the official name.
  * @returns Paths used to smoke the assembled application.
  */
-export function unpackedDesktopPaths(artifacts: string, target: DesktopBuildTarget): { executable: string, resources: string }
+export function unpackedDesktopPaths(artifacts: string, target: DesktopBuildTarget, productName?: string): { executable: string, resources: string }
 
 /**
  * Resolve the paths owned by the target selected in a packaging environment.

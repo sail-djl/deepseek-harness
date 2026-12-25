@@ -17,8 +17,7 @@ import type {} from '@deepseek-ai/dsh-client-ui-sidebar-right/client'
 import { createSnapshotStore, type BoundActions } from '@deepseek-ai/dsh-client-store'
 import type { TabId } from '@deepseek-ai/dsh-client-ui-dockkit/client'
 import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import { selectSessionDirectory } from '@deepseek-ai/dsh-api-session-controller/client/directories'
-import { resolveWorkspacePath } from '@deepseek-ai/dsh-util-workspace-path'
+import { listedWorkingDirectory, resolveWorkspacePath } from '@deepseek-ai/dsh-util-workspace-path'
 import { writeClipboard } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import { FILES_ID, FILES_KIND, filesDefinition } from './definition.tsx'
 import { canOpenOf, createList, createWatch, filesFace, type FilesInjected } from './face.ts'
@@ -81,7 +80,7 @@ const NS = 'sidebarFiles'
  * carrier and its namespace, the shared context menu and the Session list the
  * path copies resolve their root from, and copy.
  */
-export const inject = ['slots', 'locale', 'sidebarRightTabs', 'sidebarRight', 'remote', 'remote.workspaceFiles', 'contextMenus', 'sessions']
+export const inject = ['slots', 'locale', 'sidebarRightTabs', 'sidebarRight', 'remote', 'remote:workspaceFiles', 'contextMenus', 'sessions']
 
 /**
  * Client plugin body: register the type, its shortcut, its dictionaries, the
@@ -191,7 +190,7 @@ export function apply(ctx: ClientContext): void {
   // clipboard write reports to the app-wide toast below, so the outcome outlives
   // the pane the copy started in.
   const copyActions = (sessionId: SessionId, path: string) => {
-    const cwd = selectSessionDirectory(ctx.sessions.list.getSnapshot(), sessionId)
+    const cwd = listedWorkingDirectory(ctx.sessions.list.getSnapshot(), sessionId)
     const absolute = resolveWorkspacePath(cwd, path)
     const relative = cwd === undefined ? absolute : relativePath(cwd, absolute)
     const copy = (text: string) => (): void => {

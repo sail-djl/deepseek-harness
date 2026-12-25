@@ -1,9 +1,8 @@
 ﻿<# Compile the x86 DWM helper and raster assets embedded in the NSIS installer. #>
 [CmdletBinding()]
-param([string]$OutputDirectory, [string]$AssetsDirectory, [switch]$TestProgress, [switch]$CompileProgressOnly)
+param([Parameter(Mandatory)][string]$OutputDirectory, [string]$AssetsDirectory, [switch]$TestProgress, [switch]$CompileProgressOnly)
 $ErrorActionPreference = 'Stop'
 $installerRoot = Join-Path $PSScriptRoot '../installer'
-if (-not $OutputDirectory) { $OutputDirectory = Join-Path $PSScriptRoot '../.desktop-build/targets/win-x64/installer-ui' }
 # Branded builds pass their own artwork; official builds keep the repository assets.
 if (-not $AssetsDirectory) { $AssetsDirectory = Join-Path $installerRoot 'assets' }
 $output = [IO.Path]::GetFullPath($OutputDirectory)
