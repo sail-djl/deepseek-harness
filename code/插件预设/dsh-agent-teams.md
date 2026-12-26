@@ -1,5 +1,7 @@
 # 插件预设（@nanmicoder/dsh-agent-teams 0.1.25）
 
+> 2026-12-21 升级至 0.1.34（`engines.dsh: >=0.1.2-alpha.2`，peer 放宽为 `*`，原生通过 0.3.0 兼容门禁），旧 `0.1.25` 的 pnpm 补丁（`engines.dsh=0.2.1-alpha.5`）与 `runtime-patch-policy` 白名单已删除；下方改动点表格为 0.1.25 时期的历史记录。
+
 > code 分支专属插件接入。登记处：`.guide_code/插件预设/`。
 > 以 web-app bundled 依赖方式给 web profile 挂载第三方 AgentTeams 多智能体协作插件。
 

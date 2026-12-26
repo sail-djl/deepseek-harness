@@ -9,7 +9,7 @@
 
 | 文件 | 预设 id / 名称 | order | 说明 |
 | :-- | :-- | :-: | :-- |
-| `code.patch.yml` | `code` / code模式 | 0 | 基于 standard 全量复制 + `tool-presentation`（`mode: ptc`，即 Code Mode） |
+| `code.patch.yml` | `code` / code模式 | 0 | 基于 0.3.0 上游 standard 全量声明 + 直接挂 `tool-registry-ptc`（PTC / Code Mode） |
 
 内置其余预设（非定制）：`standard`(1) / `ptc`(2) / `minimal`(3) / `cordis`(4)。
 
@@ -17,14 +17,15 @@
 
 ## code 模式的百洲差异（相对 standard 预设）
 
-- 唯一 delta：追加 `tool-presentation`（`@deepseek-ai/dsh-agent-tool-presentation`），`mode: ptc`——即 Code Mode，模型生成一个 TypeScript 程序组合多步工具调用，经 `run_code` 一次执行
-- ⚠️ 模式值只有 `native` / `ptc` 两种（见 `packages/core/agent-tool-presentation/src/index.ts`）；`.guide/subfiles/.agent-presets/架构/code.md` 中的 `mode: code` 是历史术语，等价于 `ptc`
-- 其余插件、参数与 `standard.patch.yml` 完全一致（含 `tool-web fetch: true`、workflow 启用）
+- 唯一 delta：用 `tool-registry-ptc`（`@deepseek-ai/dsh-tool-registry-ptc`）替换 standard 继承的 native 根工具注册表，模型经 `run_code` 组合多步工具调用
+- ⚠️ 0.2.x 的 `tool-presentation`（`@deepseek-ai/dsh-agent-tool-presentation`，`mode: ptc`）在 0.3.0 已 deprecated，改由直接挂 `tool-registry-ptc` 实现；再早的 `mode: code` 是历史术语，等价于 `ptc`
+- 上游 0.3.0 已移除 workflow / Ralph（`workflow-ptc`、`tool-workflow`、`delegation` 组与 `workflowEngine` 隔离），code 预设 2026-12-21 已同步移除并按 0.3.0 standard 重建（含 `progress-updates`、`skill-filesystem.customSkillDirs`、`tool-cordis`、`tool-document`、`tool-subagent-control.config.interrupt: false`、`tool-subagent` 的 `modelSelection` + `modelDiscovery`、`tool-plugin-manager` 按 `profileContext` 动态禁用）
+- `packages/bundle/sdk-preset/presets/code.patch.yml` 由 `pnpm run gen-sdk-preset-patches` 从 web-app 副本生成，改完 web-app 预设需重跑生成器
 - 排序：`order: 0`，位于 standard（1）之前
 
 ## 注册方式（web-app/package.json）
 
-- `files` 数组包含 `presets/code.patch.yml`（与 standard/ptc/minimal/cordis 并列，共 5 个）
+- `files` 数组包含 `presets/code.patch.yml`（与 standard/chat/ptc/minimal/cordis 并列，共 6 个）
 - `dsh.bundle.patch` 的 preset 列表包含对应路径
 
 ## 移除记录：bzcode 三件套（2026-10-18）

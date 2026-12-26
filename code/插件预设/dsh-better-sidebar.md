@@ -1,4 +1,6 @@
-# 插件预设（dsh-better-sidebar 0.26.0）
+# 插件预设（dsh-better-sidebar 0.35.1）
+
+> 2026-12-21 升级至 0.35.1（`engines.dsh: >=0.3.0-rc.1 <0.4.0`，原生支持 0.3.0 的 `connection` 注入），旧 `0.26.0` 的 pnpm 补丁（`webRuntime→webStartup`）与 `runtime-patch-policy` 白名单已删除；下方改动点表格为 0.26.0 时期的历史记录。
 
 > code 分支专属插件替换。登记处：`.guide_code/插件预设/`。
 > 用外部插件 `dsh-better-sidebar` 工作台替换上游内置的 `ui-sidebar-files` 右侧栏文件树。

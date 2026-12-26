@@ -1,0 +1,98 @@
+# ============================================================
+# .version.yaml — 上游 master 与 本分支 同步状态标记
+#
+# 仓库：deepseek-harness pqi-testplan 任务线（dev/pqi-testplan，检测计划分支，工程目标：检测计划生成）
+# 用途：一眼看清「本分支相对上游 master 落后/领先多少、版本号是否对齐」
+# 维护：任何同步 / 升级操作后更新本文件；版本明细见 ../.version/
+# ============================================================
+
+checked_at: "2026-12-22"        # 本文件数据采集时间
+
+# ---------- 仓库 ----------
+repo:
+  name: deepseek-harness
+  role: pqi-testplan 任务线工作副本
+  path: E:\dsh_worktree\.worktrees_feat\pqi\deepseek-harness   # 目录原名 pqi-testplan，因打包 DLL 路径超 260 改名 pqi（2026-12-22）
+  remote:
+    upstream: https://github.com/deepseek-ai/deepseek-harness.git
+    origin: https://github.com/sail-djl/deepseek-harness.git
+
+# ---------- 上游 master ----------
+upstream:
+  ref: upstream/master
+  commit: 9e7a095561
+  version: 0.3.0-rc.4
+
+# ---------- 本分支（当前检出） ----------
+branch:
+  name: dev/pqi-testplan
+  commit: 257170e322            # = customer/baizhou_code 线头（基线）
+  version: 0.3.0-rc.4
+  tracks: none                  # 未设置上游跟踪
+
+# ---------- 同步状态 ----------
+sync:
+  status: local-ahead
+  behind: 0                     # 本分支落后上游 master 的提交数
+  ahead: 5                      # 本分支领先上游 master 的提交数（继承 code 线 5 个本地定制提交）
+  version_aligned: true         # 0.3.0-rc.4 = 上游 0.3.0-rc.4
+
+# ---------- 本地定制 ----------
+# 明细见同目录分类文件夹（agent预设/ 插件预设/ mcp/ skill/）
+customizations:
+  - name: 检测计划生成 Agent 预设（内置，唯一预设）
+    kind: agent-preset
+    doc: agent预设/检测计划生成-agent预设.md
+    dir: packages/bundle/web-app/presets
+    files: [pqi-testplan.patch.yml]
+    what: "检测计划生成模式预设（基线 0.3.0 presets/standard.patch.yml，persona=检测计划生成助手）；唯一预设——其余 6 个内置预设（standard/chat/ptc/code/minimal/cordis）已从 web-app 与 sdk-preset 移除；agent-preset-registry 增 allowAdditionalPresets 硬闸门（框架代码 2 文件）+ 两处 cordis.patch.yml 锁 default=pqi-testplan/allowAdditionalPresets=false；creation-recommendations 两行禁用；web-app 与 sdk-preset 双副本同步（gen-sdk-preset-patches 校验通过）"
+    installed_profiles: [web]
+    git: committed             # 提交 e248d89853
+    at: "2026-12-22"
+  - name: 检测计划图标与品牌图形
+    kind: brand
+    dir: apps/desktop/resources/brands/baizhou
+    files: [icon.png, icon-windows.svg, tray.ico, "installer-assets/*", render-brand-installer-assets.ts]
+    what: "应用图标=检测计划（SVG 矢量渲染 1024 PNG）；品牌图形换「文档+勾选」单色字形（#1E40AF，替代原鲸鱼图形），托盘 16~64px 与安装器 5 图重渲染，安装横幅字标改「检测计划」"
+    git: committed             # 提交 02f542bb63
+    at: "2026-12-22"
+  - name: 品牌定名（打包口径）
+    kind: packaging
+    what: "包名/产品名=检测计划（DSH_DESKTOP_PRODUCT_NAME），工程目标=检测计划生成（口径文案均按此表述）；品牌目录 brands/baizhou，APP_ID com.baizhou.pqi-testplan（apps/desktop/.env.windows，Git 忽略）；打包 env 全量见 ../.version/打包参考.md"
+    git: env-only
+    at: "2026-12-22"
+
+# ---------- 打包记录 ----------
+build_log:
+  - date: "2026-12-22"
+    run: 2026-12-22T15-08-53.915Z-lJjnWB
+    artifact: "检测计划-0.3.0-rc.4-win-x64-unsigned.exe（333.1MB，含 blockmap；品牌资产全量烤入）"
+    result: success            # result.json success:true，completedAt 15:17:31Z；冒烟/Office/PDF 全过
+    note: "品牌口径收官包：exe/窗口/托盘/安装器横幅均为检测计划（图标+字标），唯一预设+不允许新增锁；对应提交 02f542bb63 + e248d89853"
+  - date: "2026-12-22"
+    run: 2026-12-22T14-49-28.722Z-z8bugN
+    artifact: "检测计划-0.3.0-rc.4-win-x64-unsigned.exe（333.1MB，含 blockmap；窗口/安装/主程序均为「检测计划」）"
+    result: success            # result.json success:true，completedAt 14:58:03Z；冒烟/Office/PDF 全过
+    note: "包名口径调整后首包：产品名=检测计划，工程目标=检测计划生成；唯一预设+不允许新增锁口径同上一包"
+  - date: "2026-12-22"
+    run: 2026-12-22T10-14-43.947Z-yZFd0m
+    artifact: "检测报告生成-0.3.0-rc.4-win-x64-unsigned.exe（333.1MB，含 blockmap；旧包名，口径调整后废止）"
+    result: success            # result.json success:true，completedAt 10:24:06Z；冒烟/Office/PDF 全过
+    note: "检测计划生成唯一预设版：仅 pqi-testplan 预设 + allowAdditionalPresets 硬闸门 + 其余预设已移除 + creation-recommendations 禁用（旧包名产物，功能口径同当前）"
+  - date: "2026-12-22"
+    run: 2026-12-22T09-38-32.660Z-3bhvIL
+    artifact: "检测报告生成-0.3.0-rc.4-win-x64-unsigned.exe（333.1MB，含 blockmap；旧包名，口径调整后废止）"
+    result: success            # result.json success:true，completedAt 09:48:30Z；冒烟/Office/PDF 全过
+    note: "首跑 prepare:runtime fetch failed（downloads 冷缓存，从 code 线复制热缓存修复）；二跑冒烟 DLL 路径超 260（基路径 61），目录 pqi-testplan→pqi（基路径 52）后通过"
+  - name: 检测计划生成工作流 skill
+    kind: skill
+    doc: skill/
+    what: "待接入（skill-filesystem.customSkillDirs 槽位已随预设就位）"
+    status: pending
+    at: "2026-12-22"
+  - name: 知识工具 / 计划域工具 MCP
+    kind: mcp
+    doc: mcp/
+    what: "待接入（norm_query / clause_detail / rag_search + norm_bind / check_run / plan_finalize…，dsh-mcp-client 驱动）"
+    status: pending
+    at: "2026-12-22"
